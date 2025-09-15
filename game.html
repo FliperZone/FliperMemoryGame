@@ -9,6 +9,7 @@
     <title>Fliper Memory Puzzle - Retro Puzzle</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
         
         * {
             margin: 0;
@@ -2705,6 +2706,201 @@
                 z-index: 200;
             }
         }
+        
+        /* Intro Screen Styles */
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            font-family: 'Orbitron', monospace;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+        }
+        
+        .intro-screen.hidden {
+            display: none;
+        }
+        
+        .intro-screen .grid-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+        
+        .intro-screen .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 153, 204, 0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(0, 153, 204, 0.05) 2px, transparent 2px);
+            background-size: 100px 100px;
+            animation: gridMove 15s linear infinite reverse;
+            z-index: 0;
+        }
+        
+        .intro-container {
+            text-align: center;
+            position: relative;
+        }
+        
+        .intro-screen .logo {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .intro-screen .logo-image {
+            max-width: 400px;
+            height: auto;
+            filter: drop-shadow(0 0 1px rgba(0, 255, 255, 0.2)) 
+                    drop-shadow(0 0 2px rgba(0, 255, 255, 0.2)) 
+                    drop-shadow(0 0 4px rgba(0, 153, 204, 0.2));
+            position: relative;
+            z-index: 2;
+            transition: all 0.1s ease;
+        }
+        
+        .intro-screen .logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('fzlogo.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 1px rgba(0, 255, 255, 0.2)) 
+                    drop-shadow(0 0 2px rgba(0, 255, 255, 0.2)) 
+                    drop-shadow(0 0 4px rgba(0, 153, 204, 0.2));
+            z-index: 1;
+            opacity: 0.6;
+            transition: all 0.1s ease;
+        }
+        
+        .intro-screen .logo.neon-flicker .logo-image,
+        .intro-screen .logo.neon-flicker::before {
+            opacity: 0.3;
+            filter: none;
+        }
+        
+        .intro-screen .logo.neon-flicker-strong .logo-image,
+        .intro-screen .logo.neon-flicker-strong::before {
+            opacity: 0.1;
+            filter: none;
+        }
+        
+        .intro-screen .loading-container {
+            margin-top: 2rem;
+            width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .intro-screen .loading-bar {
+            width: 100%;
+            height: 8px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #333;
+        }
+        
+        .intro-screen .loading-fill {
+            height: 100%;
+            background: #00ffff;
+            width: 0%;
+            border-radius: 3px;
+            animation: loading 8s ease-in-out forwards;
+            position: relative;
+        }
+        
+        .intro-screen .loading-text {
+            color: #00ffff;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            letter-spacing: 0.1em;
+            font-weight: 400;
+        }
+        
+        .intro-screen .website-text {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            animation: fadeIn 1s ease-in forwards 2s;
+        }
+        
+        .intro-screen .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                transparent 50%,
+                rgba(0, 255, 0, 0.03) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        @keyframes loading {
+            0% { width: 0%; }
+            10% { width: 10%; }
+            25% { width: 25%; }
+            40% { width: 40%; }
+            55% { width: 55%; }
+            70% { width: 70%; }
+            85% { width: 85%; }
+            95% { width: 95%; }
+            100% { width: 100%; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Intro Responsive */
+        @media (max-width: 600px) {
+            .intro-screen .logo-image {
+                max-width: 250px;
+            }
+            
+            .intro-screen .loading-container {
+                width: 300px;
+            }
+            
+            .intro-screen .website-text {
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2716,6 +2912,28 @@
     <div class="flaw flaw-2"></div>
     
     <div class="game-status" id="gameStatus"></div>
+    
+    <!-- Intro Screen -->
+    <div id="introScreen" class="intro-screen">
+        <div class="grid-background"></div>
+        <div class="grid-overlay"></div>
+        <div class="scanlines"></div>
+        
+        <div class="intro-container">
+            <div class="logo">
+                <img src="fzlogo.png" alt="FliperZone" class="logo-image">
+            </div>
+            
+            <div class="loading-container">
+                <div class="loading-bar">
+                    <div class="loading-fill"></div>
+                </div>
+                <div class="loading-text">LOADING...</div>
+            </div>
+            
+            <div class="website-text">FliperZone.com</div>
+        </div>
+    </div>
     
     <!-- Countdown Timer Overlay -->
     <div class="countdown-overlay" id="countdownOverlay">
@@ -2885,6 +3103,10 @@
             // Detect mobile device for performance optimization
             const isMobile = window.innerWidth <= 767;
             
+            // Intro elements
+            const introScreen = document.getElementById('introScreen');
+            const logo = document.querySelector('.intro-screen .logo');
+            
             // Game elements
             const gameBoard = document.getElementById('gameBoard');
             const resetBtn = document.getElementById('resetBtn');
@@ -2940,6 +3162,97 @@
                 hard: { gridSize: 5, name: 'HARD', timeBonus: -20 }
             };
             
+            // Intro functionality
+            let introAudioContext;
+            
+            // Simular sons de arcade (usando Web Audio API)
+            function createArcadeSound() {
+                if (!introAudioContext) {
+                    introAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                const oscillator = introAudioContext.createOscillator();
+                const gainNode = introAudioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(introAudioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(800, introAudioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(400, introAudioContext.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.1, introAudioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, introAudioContext.currentTime + 0.1);
+                
+                oscillator.start(introAudioContext.currentTime);
+                oscillator.stop(introAudioContext.currentTime + 0.1);
+            }
+            
+            // Efeito sonoro no início (com interação do usuário)
+            document.addEventListener('click', function() {
+                try {
+                    createArcadeSound();
+                } catch(e) {
+                    // Ignorar erros de áudio
+                }
+            }, { once: true });
+            
+            // Efeito de falha do neon em momentos aleatórios
+            const introDuration = 7000; // 7 segundos total
+            const flickerCount = 4;
+            const flickerTimes = [];
+            
+            // Gerar 4 momentos aleatórios para as falhas
+            for (let i = 0; i < flickerCount; i++) {
+                const randomTime = Math.random() * (introDuration - 2000) + 1000; // Entre 1s e 5s
+                flickerTimes.push(randomTime);
+            }
+            
+            // Ordenar os tempos
+            flickerTimes.sort((a, b) => a - b);
+            
+            // Agendar as falhas
+            flickerTimes.forEach((time, index) => {
+                setTimeout(() => {
+                    // Falha leve
+                    logo.classList.add('neon-flicker');
+                    
+                    setTimeout(() => {
+                        // Falha forte
+                        logo.classList.remove('neon-flicker');
+                        logo.classList.add('neon-flicker-strong');
+                        
+                        setTimeout(() => {
+                            // Recuperação
+                            logo.classList.remove('neon-flicker-strong');
+                        }, 200 + Math.random() * 300); // 200-500ms de falha forte
+                        
+                    }, 100 + Math.random() * 200); // 100-300ms de falha leve
+                    
+                }, time);
+            });
+            
+            // Adicionar mais efeitos visuais dinâmicos
+            setInterval(() => {
+                const logoImage = document.querySelector('.intro-screen .logo-image');
+                if (Math.random() > 0.95) {
+                    logoImage.style.transform = `translateX(${Math.random() * 4 - 2}px)`;
+                    setTimeout(() => {
+                        logoImage.style.transform = 'translateX(0)';
+                    }, 50);
+                }
+            }, 100);
+            
+            // Simular conclusão do carregamento e mostrar menu principal
+            setTimeout(() => {
+                introScreen.style.transition = 'opacity 0.5s';
+                introScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    introScreen.classList.add('hidden');
+                    showMainMenu();
+                }, 500);
+            }, introDuration);
+            
             // Initialize game board
             function initGameBoard() {
                 gameBoard.innerHTML = '';
@@ -2992,6 +3305,7 @@
             // Show/hide different screens
             function showMainMenu() {
                 hideAllScreens();
+                introScreen.classList.add('hidden');
                 mainMenu.style.display = 'block';
             }
             
@@ -3016,6 +3330,7 @@
             }
             
             function hideAllScreens() {
+                introScreen.classList.add('hidden');
                 mainMenu.style.display = 'none';
                 difficultyMenu.style.display = 'none';
                 gameContainer.style.display = 'none';
@@ -3519,7 +3834,7 @@
             
             // Initialize the game
             createParticles();
-            showMainMenu();
+            // A intro será mostrada automaticamente e depois chamará showMainMenu()
         });
     </script>
 </body>
